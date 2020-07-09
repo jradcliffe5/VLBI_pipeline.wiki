@@ -1,1 +1,26 @@
-Welcome to the VLBI_pipeline wiki!
+# Introduction
+Welcome to the VLBI_pipeline wiki! This wiki outlines how to use the VLBI pipeline built by Jack Radcliffe. If you have any issues with the code feel free to create and issue or generate a pull request. This pipeline was built solely by me so mistakes are probably there!
+
+The wiki is designed to explain and guide the user through the steps conducted by the pipeline. Each step has a page to itself and you can use this page to get to these. This will give you help in completing the parameter file. This home page provides an overview of the pipeline and includes some future directions. Currently (as of 09-07-2020), the pipeline has been tested on continuum data sets from the European VLBI Network (EVN) and Very Long Baseline Array (VLBA), however, it can easily be adapted for other arrays as it's based upon CASA. 
+
+The pipeline was built to accommodate the many large VLBI data sets on the horizon along with promoting and transitioning VLBI data processing from AIPS to CASA. This pipeline includes some wide-field VLBI specialist codes such as primary beam correction and the casting of calibration solutions to multiple phase centres. 
+
+# Pipeline steps
+
+This section outlines the steps in order of execution and you can visit each of these pages on how to input the correct parameters. However, before doing this, I recommend learning how to execute the pipeline and what input files are required for execution. 
+
+[Preparing and executing the pipeline](Executing_the_pipeline)
+
+Now that you know the ropes, follow the sections to calibrate your VLBI data and set the appropriate parameters
+
+0. [Preparing EVN data](preparing_EVN_data)
+1. [Import fitsidi](import_fitsidi)
+2. [make mms](make_mms)
+3. [apriori calibration](apriori_cal)
+4. [initial flagging](init_flag)
+5. [fit autocorrelations](fit_autocorrs)
+6. [sub band delay](sub_band_delay)
+7. [bandpass calibration](bandpass_cal)
+8. [phase_referencing](phase_referencing)
+9. [apply target(s)](apply_target)
+10. [primary_beam_correction](pbcor) 
