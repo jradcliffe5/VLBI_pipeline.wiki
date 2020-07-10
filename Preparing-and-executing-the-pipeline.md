@@ -1,4 +1,3 @@
-# Preparing and executing the pipeline
 ## Making the input files
 
 The first thing that should be done is to set the input parameters. The VLBI pipeline takes two input files, the ascii file (`vlbi_pipe_inputs.txt`) that determines the steps that will be conducted, while the json file (`vlbi_pipe_params.json`), determines the detailed parameters. These can be renamed and put wherever you like though. Details on how to input parameters for each section are on their appropriate page. 
