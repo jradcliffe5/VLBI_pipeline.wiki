@@ -13,7 +13,7 @@ This section outlines the steps in order of execution and you can visit each of 
 
 Now that you know the ropes, follow the sections to calibrate your VLBI data and set the appropriate parameters
 
-0. [Preparing EVN data](preparing_EVN_data)
+0. [Preparing and executing the pipeline](preparing_EVN_data)
 1. [Import fitsidi](import_fitsidi)
 2. [make mms](make_mms)
 3. [apriori calibration](apriori_cal)
