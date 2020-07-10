@@ -38,7 +38,9 @@ The `global` parameters are the most important to set first. Please look at the 
    "project_code"      :  "eg078d",   # the project code that each data & calibration product will have.
    "cwd"               :  "/Users/",  # the current working directory where all data processing will be done
    "vlbipipe_path"     :  "VLBI_pipeline", # the path to the VLBI_pipeline git repo
-   "job_manager"       :  "bash",     # Set this to the job manager you wish to use (options bash | pbs | slurm). If you are running on your personal computer then use bash, or if you are using HPC with a job manager then SLURM and PBS Pro are currently supported
+   "job_manager"       :  "bash",     # Set this to the job manager you wish to use (options bash | pbs | slurm). 
+                                      # If you are running on your personal computer then use bash, or if you are using HPC 
+                                      # with a job manager then SLURM and PBS Pro are currently supported
    "HPC_project_code"  :  "ASTR1313", # the HPC account used to track the CPU hours
    "default_partition" :  "normal",   # default HPC partition / queue you want to use
    "default_walltime"  :  "10:00:00", # default expected job time 
