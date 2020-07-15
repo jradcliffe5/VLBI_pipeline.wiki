@@ -9,11 +9,11 @@ The pipeline was built to accommodate the many large VLBI data sets on the horiz
 
 This section outlines the steps in order of execution and you can visit each of these pages on how to input the correct parameters. However, before doing this, I recommend learning how to execute the pipeline and what input files are required for execution. 
 
-[Preparing and executing the pipeline](Executing_the_pipeline)
+[Preparing and executing the pipeline](Preparing%20and%20executing%20the%20pipeline)
 
 Now that you know the ropes, follow the sections to calibrate your VLBI data and set the appropriate parameters
 
-0. [Preparing and executing the pipeline](Preparing%20and%20executing%20the%20pipeline)
+0. [Preparing EVN data](Preparing%20EVN%20data)
 1. [Import fitsidi](import_fitsidi)
 2. [make mms](make_mms)
 3. [apriori calibration](apriori_cal)
