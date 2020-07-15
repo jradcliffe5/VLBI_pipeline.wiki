@@ -24,3 +24,8 @@ Now that you know the ropes, follow the sections to calibrate your VLBI data and
 8. [phase_referencing](phase_referencing)
 9. [apply target(s)](apply_target)
 10. [primary_beam_correction](pbcor) 
+
+# Additional Scripts
+The pipeline also comes with some additional scripts that can help you obtain better results from the pipeline. Please follow the links for information on the codes:
+
+* [copy_ms_pols.py](copying%20polarisations) - copies one polarisation to the other, useful as CASA cannot deal with single pols 
