@@ -8,23 +8,23 @@ To prepare the pipeline you need to set the `vlbi_pipe_inputs.txt` file. This is
 ### Inputs for the VLBI pipeline ###
 ## Extra parameters to be set in vlbi_pipe_params.json
 
+parameter_file_path = vlbi_pipe_params.json
 
-parameter_file = VLBI_pipeline/vlbi_pipe_params.json # This needs to be set to the path of the parameter file
-make_scripts = True                                  # if True, this generates the necessary bash scripts to run the pipeline
-run_jobs = True                                      # if True, this generates the runfile (`vp_runfile.bash`) which executes all steps denoted with 1
-
-## Steps to run ## 1 = run, 0 = don't run
-prepare_EVN = 0
+## Steps to run ##
+prepare_data = 0
 import_fitsidi = 0
 make_mms = 0
-apriori_cal = 1
-init_flag = 1
+apriori_cal = 0
+init_flag = 0
 fit_autocorrs = 0
-sub_band_delay = 1
-bandpass_cal = 1
+sub_band_delay = 0
+bandpass_cal = 0
 phase_referencing = 1
 apply_target = 0
-primary_beam_correction = 0
+## Wide-field steps ##
+prepare_apply_all = 0
+apply_to_all = 0
+mssc = 0
 ```
 
 ### The parameter file
@@ -48,7 +48,7 @@ The `global` parameters are the most important to set first. Please look at the 
    "default_cpus"      :    24,       # default number of cpus to use
    "default_mpiprocs"  :    24,       # default number of mpiprocesses (normally ok to set to same as cpus)
    "default_nodetype"  :  "haswell_reg", # default nodetype to use (important generally for PBS pro)
-   "email_progress"    :  "", # email add> ress to set job updates
+   "email_progress"    :  "", # email address to set job updates
    "mpicasapath"       :  "", # path to mpicasa executable (if casa v5 this should end in mpicasa while casa v6 will be mpirun)
    "casapath"          :  "python", # path to casa executable (if casa v5 then end in casa while casa v6 will be python)
    "singularity"       :  false,    # use singularity to run casa (if so set casapath to singularity container + casa)
