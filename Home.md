@@ -5,42 +5,34 @@ The wiki is designed to explain and guide the user through the steps conducted b
 
 The pipeline was built to accommodate the many large VLBI data sets on the horizon along with promoting and transitioning VLBI data processing from AIPS to CASA. This pipeline includes some wide-field VLBI specialist codes such as primary beam correction, the casting of calibration solutions to multiple phase centres and multi-source self-calibration. 
 
-# Pipeline steps
+# Executing the pipeline
 
-This section outlines the steps in order of execution and you can visit each of these pages on how to input the correct parameters. However, before doing this, I recommend learning how to execute the pipeline and what input files are required for execution. 
+To start, I recommend learning how to execute the pipeline and what input files are required for execution. 
 
 [Preparing and executing the pipeline](Preparing%20and%20executing%20the%20pipeline)
 
-Now that you know the ropes, follow the sections to calibrate your VLBI data and set the appropriate parameters. For the first time, it is **recommended** to run each step individiually.
+# Setting the correct parameters for each step
+This section outlines the steps in order of execution and you can visit each of these pages on how to input the correct parameters. 
+
+Now that you know the ropes, follow the upcoming pages so you can set the appropriate parameters (in `vlbi_pipe_params.json`) and calibrate your VLBI data. Note that the brackets corresponds to the step within the `vlbi_pipe_inputs.txt` file. For the first time, it is **recommended** to run each step individually.
 
 *Standard VLBI steps*
 
 0. [Preparing fitsidi data - EVN/LBA only (`prepare_data`)](Preparing%20fitsidi%20data) 
-1. [Import fitsidi data to CASA measurement set(`import_fitsidi`)]((Importing%20fitsidi%20data))
-2. (`make_mms`)
-3. (`apriori_cal`) 
-4. (`init_flag`)
-5. (`fit_autocorrs`) 
-6. (`sub_band_delay`) 
-7. (`bandpass_cal`)
-8. (`phase_referencing`) 
-9. (`apply_target`)
+1. [Import fitsidi data to CASA measurement set (`import_fitsidi`)]((Importing%20fitsidi%20data))
+2. [Parallelise calibration using multi-MS (`make_mms`)](Parallelise%20calibration%20using%20MMS)
+3. [Derive a-priori calibration products (`apriori_cal`)](Derive%20a-priori%20calibration%20products) 
+4. [Flag RFI and other unwanted/bad data (`init_flag`)](`Flagging%20the%20data`)
+5. [Scalar bandpass correction using autocorrelations (`fit_autocorrs`)](Scalar%20bandpass%20correction) 
+6. [Instrumental / sub-band delay calibration (`sub_band_delay`)](Instrumental%20delay%20calibration) 
+7. [Bandpass calibration (`bandpass_cal`)](Bandpass%20calibration)
+8. [Multi-band delay and phase referencing (`phase_referencing`)](Phase%20referencing) 
+9. [Apply solutions to target (`apply_target`)](Apply%20solutions%20to%20target)
 
 *Wide-field steps*
 
-10. (`apply_to_all`) 
-11. (`mssc`) 
-0. [Preparing EVN data](Preparing%20EVN%20data)
-1. [Import fitsidi](import_fitsidi)
-2. [make mms](make_mms)
-3. [apriori calibration](apriori_cal)
-4. [initial flagging](init_flag)
-5. [fit autocorrelations](fit_autocorrs)
-6. [sub band delay](sub_band_delay)
-7. [bandpass calibration](bandpass_cal)
-8. [phase_referencing](phase_referencing)
-9. [apply target(s)](apply_target)
-10. [primary_beam_correction](pbcor) 
+10. [Apply calibration to all targets (`apply_to_all`)](Apply%20to%20all%20targets)
+11. (**experimental**) [Target self-calibration using MSSC  (`mssc`)](Self-calibration%20with%20MSSC) 
 
 # Additional Scripts
 The pipeline also comes with some additional scripts that can help you obtain better results from the pipeline. Please follow the links for information on the codes:
