@@ -4,14 +4,14 @@ In short, to execute the pipeline you should follow these steps (more details fo
 
 1. Make a working folder where you will calibrate these data and clone the github repository (`git clone https://github.com/jradcliffe5/VLBI_pipeline`).
 2. Copy the input and parameter files (`vlbi_pipe_inputs.txt` and `vlbi_pipe_params.json`) to that working folder.
-3. [Edit the input and parameter files to set the steps you wanti to execute and the parameters to run those steps with (see XX and the wiki pages on the individual step).](#Making-the-input-files)
-4. Make the bash scripts to run the steps using your chosen CASA executable (e.g., `casa --nologger --log2term -c VLBI_pipeline/run_vlbi_pipe.py` for self-contained CASA, or `python VLBI_pipeline/run_vlbi_pipe.py` for the modular CASA -- installed through pip)
+3. [Edit the input and parameter files to set the steps you want to execute and the parameters to run those steps with (see XX and the wiki pages on the individual step).](#edit_input) 
+4. Make the bash scripts to run the steps using your chosen CASA executable (e.g., `casa --nologger --log2term -c VLBI_pipeline/run_vlbi_pipe.py` for self-contained CASA, or `python VLBI_pipeline/run_vlbi_pipe.py` for the modular CASA i.e., installed through pip)
 5. Run the steps using the runfile via `bash vp_runfile.bash`. This should submit all the jobs to the job manager software if you are using one.
 6. Repeat 4. and 5. for the next steps until the end. (`run_vlbi_pipe.py` must be run before new steps are executed so that it can make a new runfile).
 
 Finally, please read the [known issues](#Known-caveats-and-issues) before running the pipeline.
 
-## Editing the input and parameter files
+## <a name="edit_input">Editing the input and parameter files</a>
 
 The VLBI pipeline takes two input files, the ascii file (`vlbi_pipe_inputs.txt`) that determines the steps that will be conducted, while the json file (`vlbi_pipe_params.json`), determines the detailed parameters. 
 
@@ -81,4 +81,4 @@ Below are some issues you should be aware about so that you can run the pipeline
 
 * The pipeline is currently *not* end-to-end. This is due to the `init_flag` step currently requiring some metadata from the measurement set to produce the bash scripts to control the jobs. This means that, unless `import_fitsidi` has been run, you need to run everything before `init_flag` and then you can run the rest of the pipeline.
 * Sometimes the `make_mms` step causes the data to get corrupted and the resultant images are all nans. Not sure why but good to be aware in case you encounter it
-* The `apply_to_all` step needs a modification to casampi if you are using bash rather than a job manager (slurm / PBS Pro). Follow the instructions on the (apply_to_all page)[#apply-to-all]
+* The `apply_to_all` step needs a modification to casampi if you are using bash rather than a job manager (slurm / PBS Pro). Follow the instructions on the (apply_to_all page)[#apply-to-all].
