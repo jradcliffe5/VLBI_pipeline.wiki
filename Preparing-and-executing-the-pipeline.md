@@ -1,8 +1,22 @@
-## Making the input files
+# Preparing and executing the pipeline
 
-The first thing that should be done is to set the input parameters. The VLBI pipeline takes two input files, the ascii file (`vlbi_pipe_inputs.txt`) that determines the steps that will be conducted, while the json file (`vlbi_pipe_params.json`), determines the detailed parameters. These can be renamed and put wherever you like though. Details on how to input parameters for each section are on their appropriate page. 
+In short, to execute the pipeline you should follow these steps (more details for a step are hyperlinked)
 
-To prepare the pipeline you need to set the `vlbi_pipe_inputs.txt` file. This is copied below with some comments for each input (denoted by '#'):
+1. Make a working folder where you will calibrate these data and clone the github repository (`git clone https://github.com/jradcliffe5/VLBI_pipeline`).
+2. Copy the input and parameter files (`vlbi_pipe_inputs.txt` and `vlbi_pipe_params.json`) to that working folder.
+3. [Edit the input and parameter files to set the steps you wanti to execute and the parameters to run those steps with (see XX and the wiki pages on the individual step).](#Making-the-input-files)
+4. Make the bash scripts to run the steps using your chosen CASA executable (e.g., `casa --nologger --log2term -c VLBI_pipeline/run_vlbi_pipe.py` for self-contained CASA, or `python VLBI_pipeline/run_vlbi_pipe.py` for the modular CASA -- installed through pip)
+5. Run the steps using the runfile via `bash vp_runfile.bash`. This should submit all the jobs to the job manager software if you are using one.
+6. Repeat 4. and 5. for the next steps until the end. (`run_vlbi_pipe.py` must be run before new steps are executed so that it can make a new runfile).
+
+Finally, please read the [known issues](#Known-caveats-and-issues) before running the pipeline.
+
+## Editing the input and parameter files
+
+The VLBI pipeline takes two input files, the ascii file (`vlbi_pipe_inputs.txt`) that determines the steps that will be conducted, while the json file (`vlbi_pipe_params.json`), determines the detailed parameters. 
+
+### The input file
+The input files tells the pipeline which steps to run. A `1` indicates that the step should be run and a `0` for the step not to be run
 
 ```
 ### Inputs for the VLBI pipeline ###
@@ -19,17 +33,16 @@ init_flag = 0
 fit_autocorrs = 0
 sub_band_delay = 0
 bandpass_cal = 0
-phase_referencing = 1
+phase_referencing = 0
 apply_target = 0
 ## Wide-field steps ##
-prepare_apply_all = 0
 apply_to_all = 0
 mssc = 0
 ```
 
 ### The parameter file
 
-With this set, you then need to edit the parameter file (`vlbi_pipe_params.json`) to get the pipeline working. The parameter file is a json file and errors will occur is you use a different datatype e.g. list, float etc. to what is specified in the default setup
+With this set, you then need to edit the parameter file (`vlbi_pipe_params.json`) to get the pipeline working. The parameter file is a json file and errors will occur is you use a different datatype e.g., list, float etc. to what is specified in the default setup
 
 The `global` parameters are the most important to set first. Please look at the other wiki pages on how to set the parameters for the other various steps. The behaviour of the global parameters are explained below:
 
@@ -37,13 +50,13 @@ The `global` parameters are the most important to set first. Please look at the 
 "global":{
    "project_code"      :  "eg078d",   # the project code that each data & calibration product will have.
    "cwd"               :  "/Users/",  # the current working directory where all data processing will be done
-   "vlbipipe_path"     :  "VLBI_pipeline", # the path to the VLBI_pipeline git repo
+   "vlbipipe_path"     :  "VLBI_pipeline", # the path to the VLBI_pipeline git repo from the cwd
    "job_manager"       :  "bash",     # Set this to the job manager you wish to use (options bash | pbs | slurm). 
                                       # If you are running on your personal computer then use bash, or if you are using HPC 
                                       # with a job manager then SLURM and PBS Pro are currently supported
    "HPC_project_code"  :  "ASTR1313", # the HPC account used to track the CPU hours
    "default_partition" :  "normal",   # default HPC partition / queue you want to use
-   "default_walltime"  :  "10:00:00", # default expected job time 
+   "default_walltime"  :  "10:00:00", # default expected job wall-time 
    "default_nodes"     :     2,       # default number of nodes to use
    "default_cpus"      :    24,       # default number of cpus to use
    "default_mpiprocs"  :    24,       # default number of mpiprocesses (normally ok to set to same as cpus)
@@ -63,3 +76,7 @@ The `global` parameters are the most important to set first. Please look at the 
    "do_parang"         :  true
 ```
 
+### Known caveats and issues
+Below are some issues you should be aware about so that you can run the pipeline efficiently so please read them.
+
+* 
