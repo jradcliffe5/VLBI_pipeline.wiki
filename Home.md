@@ -11,8 +11,25 @@ This section outlines the steps in order of execution and you can visit each of 
 
 [Preparing and executing the pipeline](Preparing%20and%20executing%20the%20pipeline)
 
-Now that you know the ropes, follow the sections to calibrate your VLBI data and set the appropriate parameters
+Now that you know the ropes, follow the sections to calibrate your VLBI data and set the appropriate parameters. For the first time, it is **recommended** to run each step individiually.
 
+*Standard VLBI steps*
+
+0. [Preparing fitsidi data - EVN/LBA only (`prepare_data`)](Preparing%20fitsidi%20data) 
+1. [Import fitsidi data to CASA measurement set(`import_fitsidi`)]((Importing%20fitsidi%20data))
+2. (`make_mms`)
+3. (`apriori_cal`) 
+4. (`init_flag`)
+5. (`fit_autocorrs`) 
+6. (`sub_band_delay`) 
+7. (`bandpass_cal`)
+8. (`phase_referencing`) 
+9. (`apply_target`)
+
+*Wide-field steps*
+
+10. (`apply_to_all`) 
+11. (`mssc`) 
 0. [Preparing EVN data](Preparing%20EVN%20data)
 1. [Import fitsidi](import_fitsidi)
 2. [make mms](make_mms)

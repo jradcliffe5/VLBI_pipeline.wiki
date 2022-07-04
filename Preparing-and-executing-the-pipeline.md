@@ -16,7 +16,7 @@ Finally, please read the [known issues](#Known-caveats-and-issues) before runnin
 The VLBI pipeline takes two input files, the ascii file (`vlbi_pipe_inputs.txt`) that determines the steps that will be conducted, while the json file (`vlbi_pipe_params.json`), determines the detailed parameters. 
 
 ### The input file
-The input files tells the pipeline which steps to run. A `1` indicates that the step should be run and a `0` for the step not to be run
+The input files tells the pipeline which steps to run. A `1` indicates that the step should be run and a `0` for the step not to be run. Remember that you need to set the steps that you have already run to zero when running further steps.
 
 ```
 ### Inputs for the VLBI pipeline ###
@@ -79,4 +79,6 @@ The `global` parameters are the most important to set first. Please look at the 
 ### Known caveats and issues
 Below are some issues you should be aware about so that you can run the pipeline efficiently so please read them.
 
-* 
+* The pipeline is currently *not* end-to-end. This is due to the `init_flag` step currently requiring some metadata from the measurement set to produce the bash scripts to control the jobs. This means that, unless `import_fitsidi` has been run, you need to run everything before `init_flag` and then you can run the rest of the pipeline.
+* Sometimes the `make_mms` step causes the data to get corrupted and the resultant images are all nans. Not sure why but good to be aware in case you encounter it
+* The `apply_to_all` step needs a modification to casampi if you are using bash rather than a job manager (slurm / PBS Pro). Follow the instructions on the (apply_to_all page)[#apply-to-all]
