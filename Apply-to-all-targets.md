@@ -45,7 +45,7 @@ If it is `true`, casampi will calibrate multiple phase centres at once (dependin
 
 **Important** should you decide to set `mppc_parallel: true`, you have to conduct the steps on the following page to make this work properly on your machine (otherwise the job will hang forever):
 
-[Enabling casampi using `bash` job manager](Casampi-bash)
+[Enabling casampi using `bash` job manager](Fixing-casampi-to-work-with-the-bash-job-manager)
 
 
 ## Primary beam correction
