@@ -1,4 +1,4 @@
-# Importing fitsidi data into a measurement set
+# Import fitsidi data to CASA measurement set (`import_fitsidi`)
 
 This step will convert the fitsidi files into a measurement set ready to begin calibration. A listobs file summarising the data (format `<project_code>.listobs.txt`) will also be produced. Check that this file shows all of the data you'd expect to be there. 
 
