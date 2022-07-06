@@ -1,4 +1,4 @@
-# Preparing the FITS-IDI data - the `prepare_data` step
+# Preparing fitsidi data - EVN/LBA only (`prepare_data`)
 
 The `prepare_data` step is used only for data from the European VLBI Network (EVN) and Long Baseline Array (LBA) whose observatory products need to be appended to the FITS-IDI files. These steps use the tools developed by Mark Kettenis (https://github.com/jive-vlbi/casa-vlbi) but have now been fully parallelised. The relevant parameters for this step in the params files are:
 
