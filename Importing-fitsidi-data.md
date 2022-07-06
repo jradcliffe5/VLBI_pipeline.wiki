@@ -22,3 +22,9 @@ This step will convert the fitsidi files into a measurement set ready to begin c
 **Recommended use**: The default parameters shown here are normally ok for 99% of observations. Check the listobs file to ensure the data is what you expect. 
 
 If step `prepare_data` has not been run before, as for VLBA data, the fitsidifiles will be copied from the directory set by `fitsidi_path` to the current working directory (cwd) before being converted into a measurement set. Do not worry about keeping `"remove_idi":true` as this will only remove the fitsidi files in the cwd.
+
+## Expected inputs
+* Fitsidifiles
+
+## Expected outputs
+* Measurement set (format `<project_code>.ms`)
