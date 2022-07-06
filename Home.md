@@ -55,7 +55,7 @@ With this set, you then need to edit the parameter file (`vlbi_pipe_params.json`
 
 The `global` parameters are the most important to set first. Please look at the other wiki pages on how to set the parameters for the other various steps. The behaviour of the global parameters are explained below:
 
-```
+```json
 "global":{
    "project_code"      :  "eg078d",   # the project code that each data & calibration product will have.
    "cwd"               :  "/Users/",  # the current working directory where all data processing will be done
@@ -76,13 +76,13 @@ The `global` parameters are the most important to set first. Please look at the 
    "singularity"       :  false,    # use singularity to run casa (if so set casapath to singularity container + casa)
    "AOflag_command"    : ["module load chpc/singularity","singularity exec /mnt/lustre/users/jradcliffe/singularity_ims/kern5-dev.simg aoflagger"],
    "wsclean_command"    : ["/Volumes/HD-LXU3/anaconda2/anaconda2/bin/wsclean"],
-   "fitsidi_files"     : ["auto"],
-   "fitsidi_path"      :  "raw_UV", 
-   "refant"            : ["T6","O8","MC","TR","SV","ZC","BD","UR","NT","JB","CM","DA"],
-   "fringe_finders"    : ["3C345","DA193"],
-   "phase_calibrators" : ["J1241+602","J1234+619"],
-   "targets"           : ["HDFC0155"],
-   "do_parang"         :  true
+   "fitsidi_files"     : ["auto"], #if auto, pipeline will try to find the files from fitsidi_path
+   "fitsidi_path"      :  "raw_UV", #location of the fitsidifile to conduct calibration on.
+   "refant"            : ["T6","O8","MC","TR","SV","ZC","BD","UR","NT","JB","CM","DA"], #reference antennae in order of preference
+   "fringe_finders"    : ["3C345","DA193"], #fringe finders / bandpass calibrators
+   "phase_calibrators" : ["J1241+602","J1234+619"], #phase reference sources
+   "targets"           : ["HDFC0155"], #target fields
+   "do_parang"         :  true #do parallactic angle correction?
 ```
 
 ### Known caveats and issues
