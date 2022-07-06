@@ -46,3 +46,13 @@ INDEX= 'R1', 'R2', 'L1', 'L2', 'R3', 'R4', 'L3', 'L4', 'R5', 'R6', 'L5', 'L6', '
 156 08:00.75  36.9  36.8  32.5  26.1  36.7  39.6  37.1  38.8  39.9  48.2  40.0  46.5  44.0  65.8  45.7  71.4 
 156 08:01.00  37.8  32.7  32.8  28.1  36.7  39.6  37.1  38.8  39.9  47.3  40.0  46.5  44.0  57.8  45.7  66.2
 ```
+
+## Expected inputs
+* Fitsidifiles in the `fitsidi_path` folder
+* `<project_code>.antab` (in the cwd)
+* `<project_code>.uvflg` (in the cwd if available)
+
+## Expected outputs
+* Fitsidifiles in the current working directory with Tsys information appended
+* `<project_code>.gc` - table including gaincurve information from Tsys
+* `<project_code>_casa.flags` - text file including information on observatory flags 
