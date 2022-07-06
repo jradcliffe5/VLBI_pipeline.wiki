@@ -100,7 +100,7 @@ Now that you know the ropes, follow the upcoming pages so you can set the approp
 *Standard VLBI steps*
 
 0. [Preparing fitsidi data - EVN/LBA only (`prepare_data`)](Preparing%20fitsidi%20data) 
-1. [Import fitsidi data to CASA measurement set (`import_fitsidi`)]((Importing%20fitsidi%20data))
+1. [Import fitsidi data to CASA measurement set (`import_fitsidi`)](Importing%20fitsidi%20data)
 2. [Parallelise calibration using multi-MS (`make_mms`)](Parallelise%20calibration%20using%20MMS)
 3. [Derive a-priori calibration products (`apriori_cal`)](Derive%20a-priori%20calibration%20products) 
 4. [Flag RFI and other unwanted/bad data (`init_flag`)](`Flagging%20the%20data`)
