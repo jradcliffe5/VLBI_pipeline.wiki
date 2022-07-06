@@ -14,7 +14,7 @@ In short, to execute the pipeline you should follow these steps (more details fo
 1. Make a working folder where you will calibrate these data and clone the github repository (`git clone https://github.com/jradcliffe5/VLBI_pipeline`).
 2. Copy the input and parameter files (`vlbi_pipe_inputs.txt` and `vlbi_pipe_params.json`) to that working folder.
 3. [Edit the input and parameter files to set the steps you want to execute and the parameters to run those steps with (see XX and the wiki pages on the individual step).](#edit_input) 
-4. Make the bash scripts to run the steps using your chosen CASA executable (e.g., `casa --nologger --log2term -c VLBI_pipeline/run_vlbi_pipe.py` for self-contained CASA, or `python VLBI_pipeline/run_vlbi_pipe.py vlbi_pipe_inputs.txt` for the modular CASA i.e., installed through pip)
+4. Make the bash scripts to run the steps using your chosen CASA executable (e.g., `casa --nologger --log2term -c VLBI_pipeline/run_vlbi_pipe.py vlbi_pipe_inputs.txt` for self-contained CASA, or `python VLBI_pipeline/run_vlbi_pipe.py vlbi_pipe_inputs.txt` for the modular CASA i.e., installed through pip)
 5. Run the steps using the runfile via `bash vp_runfile.bash`. This should submit all the jobs to the job manager software if you are using one.
 6. Repeat 4. and 5. for the next steps until the end. (`run_vlbi_pipe.py` must be run before new steps are executed so that it can make a new runfile).
 
