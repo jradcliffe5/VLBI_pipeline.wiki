@@ -21,15 +21,16 @@ The `prepare_data` step is used only for data from the European VLBI Network (EV
         }
     },
 ```
-The `antab_file` and `flag_file` contain the information on system temperatures/ gain curves and the observatory made flags, respectively. You may need to generate your own antab files for Global and LBA data (see the [antab file section](#Antab-files)). These need to include **both** the gaincurve and system temperature information!
 
-Setting `antab_file` or `flag_file` to `"auto"` will cause the code to search for the correct antab/flag files for the project. The code therefore searches for files matching `<project_code>.antab` or `<project_code>.uvflg` where you replace `<project_code>` with the project code. This is the typical naming of files used by the EVN. The code will also find the tables matching to different correlator passes e.g. `<project_code>_1.antab`. 
+The `antab_file` and `flag_file` contain the information on system temperatures/ gain curves and the observatory made flags, respectively. The system temperatures will appended to copy of the fitsidifiles (which are specified by the `fitsidi_path` and `fitsidi_files`) into the current working directory. You may need to generate your own antab files for Global and LBA data (see the [antab file section](#Antab-files)). These need to include **both** the gaincurve and system temperature information!
+
+Setting `antab_file` or `flag_file` to `"auto"` will cause the code to search for the correct antab/flag files for the project. The code therefore searches for files matching `<project_code>.antab` or `<project_code>.uvflg` where you replace `<project_code>` with the project code. This is the typical naming of files used by the EVN. The code will also find the tables matching to different correlator passes e.g., `<project_code>_1.antab`. 
 
 The `gaincurve` elevation parameters are normally ok set as default, but you may want to adjust for observations at low elevation.
 
 ### Antab files
 
-A typical antab file will include both information on the gaincurves of the telescopes and the system temperatures. For LBA and global VLBI, you will need to generate these by yourself and combine into a single antab file for this pipeline to work properly. An example antab format for the project EG078B and telescope Sheshan is given below. Use this as a guide to making your own:
+A typical antab file will include both information on the gaincurves of the telescopes and the system temperatures. For LBA and global VLBI, you will need to generate these by yourself and combine into a single antab file for this pipeline to work properly. An example antab format for the project EG078B and telescope Sheshan is given below. Please contact the observatory with regards to making these.
 
 ```
 GAIN SH  ELEV DPFU=0.074669,0.076471       FREQ=1200,3400
