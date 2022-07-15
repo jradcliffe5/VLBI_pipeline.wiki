@@ -57,7 +57,7 @@ The primary beam corrections comprise of a a fairly complex bit of code, and the
 The four different implementations are listed below in detail but the `uvcorr` method is most applicable to the majority of cases.
 
 1. Image plane correction (`"implementation": "imcorr"`)
-
+$\sqrt{3x-1}+(1+x)^2$
     The image plane correction 
 ```math
 a
