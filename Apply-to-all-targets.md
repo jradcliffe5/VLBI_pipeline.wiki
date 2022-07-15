@@ -50,7 +50,7 @@ If it is `true`, casampi will calibrate multiple phase centres at once (dependin
 
 ## Primary beam correction
 
-The primary beam corrections are a fairly complex bit of code, and the next two sections will help you decide which of the [four different implementations to use](#Implementations) or which of the two different ways of [setting the pointing centres](#Setting-the-pointing-centres) to use. The final sub-section shows you how to [add a new primary beam model for telescopes](#inserting-a-new-PB-model) that are not supported.
+The primary beam corrections comprise of a a fairly complex bit of code, and the next two sections will help you decide which of the [four different implementations to use](#Implementations) or which of the two different ways of [setting the pointing centres](#Setting-the-pointing-centres) to use. The final sub-section shows you how to [add a new primary beam model for telescopes](#inserting-a-new-PB-model) that are not supported.
 
 ### Implementations
 
@@ -59,6 +59,10 @@ The four different implementations are listed below in detail but the `uvcorr` m
 1. Image plane correction (`"implementation": "imcorr"`)
 
     The image plane correction 
+
+    $$
+    P_{pq}(l,m) = \frac{\boldsymbol{E}_p\boldsymbol{E}_q^{\ast}+\boldsymbol{E}_q\boldsymbol{E}_p^{\ast}}{2\sqrt{W_p(\nu)W_q(\nu)}}
+    $$ 
 
 2. *uv* plane correction (`"implementation": "uvcorr"`)
     
@@ -77,3 +81,6 @@ The four different implementations are listed below in detail but the `uvcorr` m
     The issue with this method is that it requires the `wsclean` package to be installed (see [https://wsclean.readthedocs.io](https://wsclean.readthedocs.io)) and the Image Domain Gridding libraries to be installed also (see [https://wsclean.readthedocs.io/en/latest/image_domain_gridding.html](https://wsclean.readthedocs.io/en/latest/image_domain_gridding.html)). 
 
     **When to use**: If you are generating a large image relative to the primary beam size and you have a heterogeneous array. This ensures that amplitude errors are reduced dramatically across the whole image.
+
+### Adding a new primary beam model
+

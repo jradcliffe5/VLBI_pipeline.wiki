@@ -2,6 +2,8 @@
 
 A problem was found when trying to calibrate multiple phase centres at once using `casampi`. This was found to be due to a cyclical dependency which causes the job to hang. In order to fix this, you must follow the upcoming steps. 
 
+**You must do this only before you run `apply_to_all` otherwise all the previous steps using MMS/casampi will hang**
+
 1. Find the location of the `casampi/private` folder within the CASA distribution. 
 	* For modular CASA, I found it here `<path to CASA virtual environment>/casa6.5/lib/python3.8/site-packages/casampi/`
 	* In the self-contained version it is here `<path to CASA>/casa-6.5.0-15-py3.8/lib/py/lib/python3.8/site-packages/casampi/private`
