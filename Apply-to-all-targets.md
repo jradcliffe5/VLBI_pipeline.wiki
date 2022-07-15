@@ -59,10 +59,10 @@ The four different implementations are listed below in detail but the `uvcorr` m
 1. Image plane correction (`"implementation": "imcorr"`)
 
     The image plane correction 
-
-    $$
-    P_{pq}(l,m) = \frac{\boldsymbol{E}_p\boldsymbol{E}_q^{\ast}+\boldsymbol{E}_q\boldsymbol{E}_p^{\ast}}{2\sqrt{W_p(\nu)W_q(\nu)}}
-    $$ 
+```math
+a
+```
+    $$P_{pq}(l,m) = \frac{\boldsymbol{E}_p\boldsymbol{E}_q^{\ast}+\boldsymbol{E}_q\boldsymbol{E}_p^{\ast}}{2\sqrt{W_p(\nu)W_q(\nu)}}$$ 
 
 2. *uv* plane correction (`"implementation": "uvcorr"`)
     
