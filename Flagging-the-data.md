@@ -1,16 +1,32 @@
+# Initial flagging of the data (`init_flag`)
+
+This step runs a plethora of initial flagging routines that are usually adopted for VLBI observations. These include flagging of RFI (through the `aoflagger` software), flagging of edge channels, quacking of data (where antennae are not on source yet) and the option of manual flagging.
+
 ## Parameters
-```json 
-    "import_fitsidi":{
-        "const_obs_id"      :  true, #Sets all scans to be part of a single observation
-        "scan_gap"          :  15.0, #If the gap between two parts of data is longer than this, set as new scan (in seconds)
-        "remove_idi"        :  true, #Delete the fitsidi files in the cwd once the measurement set is made
-        "make_backup"       :  true, #Backup the measurement set (makes `<project_code>_backup.tar.gz`)
+```json
+    "init_flag":{
+        "AO_flag_strategy"  :  ["VLBI_pipeline/aoflag_strategies/4C.rfis","VLBI_pipeline/aoflag_strategies/faint_sources.rfis"], #Aoflagger rfi strategies to be used
+        "AO_flag_fields"    : [["4C39.25","J1011+0106"],["COSMOS-POINT"]], #Fields to be flagged with strategies (in this case '4C39.25" & "J1011+0106" flagged by 4C.rfis and "COSMOS-POINT" with faint_sources.rfis strategy)
+        "flag_edge_chans":{
+            "run"           :  false, #if true, flag the edge channels
+            "edge_chan_flag":  "5%" #percentage of the edge channels to be flagged
+        },
+        "flag_autocorrs"    :  false, #if true, flag autocorrelations (if you want to run step `scalar_bandpass` keep set to false
+        "quack_data":{
+            "run"           :  false, #if true, remove start/end of scanes
+            "quack_time"    :  {"*":5.0}, #dictionary corresponding to {"field":time}. "*" = all fields. Time is in seconds.
+            "quack_mode"    :  "beg" #which part of the scan to flag ("beg" = beginning, "end" = end or "both" = both start and end)
+        },
+        "manual_flagging":{
+            "run"           :  false, #if true, use "flag_file" to manually flag data
+            "flag_file"     :  "manual_flagging_bd228a.txt" #flagging file name (CASA flagdata list format)
+        },
         "hpc_options":{
             "partition"     :  "default",
             "walltime"      :  "default",
-            "nodes"         :    -1,
-            "cpus"          :    -1,
-            "mpiprocs"      :    -1,
+            "nodes"         :   -1,
+            "cpus"          :   -1,
+            "mpiprocs"      :   -1,
             "nodetype"      :  "default"
         }
 ```
@@ -20,7 +36,8 @@
 If step `prepare_data` has not been run before, as for VLBA data, the fitsidifiles will be copied from the directory set by `fitsidi_path` to the current working directory (cwd) before being converted into a measurement set. Do not worry about keeping `"remove_idi":true` as this will only remove the fitsidi files in the cwd.
 
 ## Expected inputs
-* Fitsidifiles
+* `<project_code>.ms`
+* AOflagger strategies (some located in `VLBI_pipeline/aoflagger_strategies`)
 
 ## Expected outputs
-* Measurement set (format `<project_code>.ms`)
+* `<project_code>.ms` with adjusted `FLAG` column
