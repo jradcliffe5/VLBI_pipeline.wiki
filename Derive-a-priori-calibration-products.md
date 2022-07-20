@@ -9,7 +9,7 @@ This step will produce the observatory/a priori calibration, apply the observato
         "cal_weights"       :  true, #if true, calibrate weighting based upon relative baseline sensitivities (via Tsys) 
         "accor_options":{   #amplitude corrections from auto-correlations, only run if `correlator:DiFX` or DiFX in measurement set
             "solint"        :  "inf",  #solution interval - should be seconds/minute scales
-            "smooth"        :  true,   #smooth accor corrections (set to false normally)
+            "smooth"        :  false,   #smooth accor corrections (set to false normally)
             "smoothtime"    : 180.0,   #smoothing timescale
             "interp"        : "linear" #how to interpolate corrections to the data
         },
