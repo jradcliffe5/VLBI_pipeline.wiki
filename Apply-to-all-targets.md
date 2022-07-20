@@ -1,6 +1,6 @@
 # Apply to all targets (`apply_to_all`)
 
-The `apply_to_all` step is designed for multi-phase centre VLBI observations only and is to cast the calibration from the previous steps to all of the other phase centres. This step will also apply a nominal primary beam correction to these data. There are multiple options available 
+The `apply_to_all` step is designed for multi-phase centre VLBI observations only and is to cast the calibration from the previous steps to all of the other phase centres. This step will also apply a nominal primary beam correction to these data and produce an initial, naturally weighted image. 
 
 ## Parameters
 ```json
@@ -18,7 +18,7 @@ The `apply_to_all` step is designed for multi-phase centre VLBI observations onl
             "backup_caltables"  : true #add pbcor tables to the tar bundle of calibration tables
         },
         "image_target":{
-            "run"           : true, #if true, image targets
+            "run"           : true, #if true, image targets with natural weighting
             "imsize"        : [1024,1024] #image size
         },
         "hpc_options":{ 
@@ -57,12 +57,10 @@ The primary beam corrections comprise of a a fairly complex bit of code, and the
 The four different implementations are listed below in detail but the `uvcorr` method is most applicable to the majority of cases.
 
 1. Image plane correction (`"implementation": "imcorr"`)
-$\sqrt{3x-1}+(1+x)^2$
-    The image plane correction 
-```math
-a
-```
-    $$P_{pq}(l,m) = \frac{\boldsymbol{E}_p\boldsymbol{E}_q^{\ast}+\boldsymbol{E}_q\boldsymbol{E}_p^{\ast}}{2\sqrt{W_p(\nu)W_q(\nu)}}$$ 
+    
+    The image plane correction will calculate a primary beam correction which will scale the image that is produced (and not the uv data). It will produce a `.pbcor.image` image. This is the least computationally intense algorithm. For homogeneous arrays, the output will be correct for all weightings, while for heterogeneous arrays, there may be residual amplitude errors and the correction will only be correct when using natural weighting (as the primary beam shape changes with the weighting scheme).
+
+    **When to use**: For homogeneous arrays and/or large fields of view that are less than the primary beam HPBW. Only use for heterogeneous arrays if using natural weighting and close to the pointing centre.
 
 2. *uv* plane correction (`"implementation": "uvcorr"`)
     
@@ -84,3 +82,82 @@ a
 
 ### Adding a new primary beam model
 
+The VPIPE attempts to keep up-to-date information on the primary beam models used in most VLBI arrays. This is not comprehensive so you may have a telescope that is not supported (see [Supported-telescopes-for-primary-beam-correction](#Supported-telescopes-for-primary-beam-correction) section for the current list) or the station code in your observation differs.
+
+To add a telescope, open the `primary_beams.json` file located in the `data` folder of the pipeline. You will find entries that look like the following for the Effelsberg telescope:
+
+```json
+    "EF":{
+        "L":{
+           "diameter":   76.0,
+           "pb_model":   "G",
+           "pb_freq" : 1.6e9,
+           "pb_params": [76.0],
+           "pb_squint": [0,0],
+           "pb_source":""
+        }
+    },
+```
+
+Copy this and adjust in the various information. The station code should be the first indent (i.e., `EF`) and then the frequency band (i.e, `L`) on the second indent. The bands labels have the following tolerances (in GHz):
+
+| Band | Frequency range (GHz) |
+| -----| -----     |
+|  L   | 1.00-2.00 |
+| S    | 2.15-2.35 |
+| C    | 3.90-7.90 |
+| X    | 8.00-8.80 |
+| Ku   | 12.0-15.4 |
+| K    | 21.6-24.1 |
+| Q    | 41.0-45.0 |
+
+The parameters can be set as following:
+
+* `"diameter"` is the effective diameter of the telescope. It does not matter what this is set as as it just changes the metadata in the measurement set's `ANTENNA` table. May only be useful when CASA gets their in-house primary beam correction sorted
+* `"pb_model"` and `"pb_params"` determine the analytical function used to model the primary beam and the parameters for that model respectively. A summary of the models can be found in this [document](vpipe_pbmodels.pdf).
+* `"pb_freq"` is the central frequency where the primary beam model and parameters are correct. The model is then scaled as 1/frequency. 
+* The `pb_squint` describes the beam squint which is the offset of the peak sensitivity / gain of the two orthogonal polarisations relative to the pointing centre of the telescope. This should be entered in units of arcmin in the Az-El frame with the polarisations in the following order: [L,R] for circular or [X,Y] for linear polarisations.
+* `pb_source` is an extra note to write the origin / reference for the beam model inserted into the pipeline.
+
+
+### Supported telescopes for primary beam correction
+
+| Telescope              | Array           | Frequency bands | Station code(s)   | PB model status |
+| -----------            | ----------      | -----------     | -----------       | -------         |
+| Effelsberg             | EVN             | L, C            | EF, EB            | H               |
+| Lovell (Jodrell Bank 1)| EVN             | L               | JB, JB1           | S               |
+| Westerbork             | EVN             | L               | WB                | G               |
+| Onsala (85ft)          | EVN             | L               | O8, ON            | G               |
+| Tianma (65m)           | EVN             | L               | T6                | G               |
+| Sardinia               | EVN             | L               | SR                | G               |
+| Zeluchunaya            | EVN             | L               | ZC                | G               |
+| Svetloe                | EVN             | L               | SV                | G               |
+| Torun                  | EVN             | L               | TR                | G               |
+| Badary                 | EVN             | L               | BD                | G               |
+| Sheshan                | EVN             | L               | SH                | G               |
+| Hartebeesoek           |                 | L               | HH                | S, Sq           |
+| Noto                   | EVN             | L               | NT                | G               |
+| Urumqi                 | EVN             | L               | UR                | G               |
+| Medicina               | EVN             | L               | MC                | G               |
+| Irbene                 | EVN             | L               | IR                | G               |
+| Robledo (70m)          | EVN             | L               | RO                | G               |
+| Cambridge (32m)        | e-MERLIN        | L               | CM                | G               |
+| Mark 2 (Jodrell Bank 2)| e-MERLIN        | L               | JB2, MK2          | G               |
+| Darnall                | e-MERLIN        | L               | DA                | G               |
+| Pickmere               | e-MERLIN        | L               | PI                | G               |
+| Knockin                | e-MERLIN        | L               | JN                | G               |
+| Defford                | e-MERLIN        | L               | DE                | G               |
+| Arecibo                |                 | L               | AR                | S, Sq           |
+| Brewster               | VLBA            | L               | BR                | S, Sq           |
+| Fort Davis             | VLBA            | L               | FD                | S, Sq           |
+| Hancock                | VLBA            | L               | HN                | S, Sq           |
+| Kitt Peak              | VLBA            | L               | KP                | S, Sq           |
+| Mauna Kea              | VLBA            | L               | MK                | S, Sq           |
+| North Liberty          | VLBA            | L               | NL                | S, Sq           |
+| Owens Valley           | VLBA            | L               | OV                | S, Sq           |
+| Pie Town               | VLBA            | L               | PT                | S, Sq           |
+| Los Alamos             | VLBA            | L               | LA                | S, Sq           |
+| St. Croix              | VLBA            | L               | SC                | S, Sq           |
+| Green Bank (110m)      | VLBA            | L               | GB                | S               |
+
+PB model status key: G = best guess, S = from scan, H = holographic scan, Sq = includes squint information.

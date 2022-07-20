@@ -5,12 +5,12 @@ For Stokes I only, this doesn't artificially affect the sensitivity of the obser
 ## Usage 
 The script can be used simply as follows (replacing everything in `<>`):
 
-For CASA v5:
+For self-contained CASA (v5 & 6):
 ```
 casa -c <path_to_vlbi_pipeline_repo>/copy_ms_pols.py <measurement_set> <input_file>
 ```
 
-For CASA v6:
+For modular CASA (v6+):
 ```
 python <path_to_vlbi_pipeline_repo>/copy_ms_pols.py <measurement_set> <input_file>
 ```
@@ -20,4 +20,4 @@ You need to provide an input (ascii) file which tells what polarisation should b
 <antenna>:<pol_from>-><pol_to>
 ```
 
-e.g. `EF:LL->RR` means transfer polarisation LL to polarisation RR on telescope Effelsberg (EF)
+e.g., `EF:LL->RR` means transfer polarisation LL to polarisation RR on telescope Effelsberg (EF)
