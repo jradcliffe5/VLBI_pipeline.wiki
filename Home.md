@@ -103,7 +103,7 @@ Now that you know the ropes, follow the upcoming pages so you can set the approp
 1. [Import fitsidi data to CASA measurement set (`import_fitsidi`)](Importing%20fitsidi%20data)
 2. [Parallelise calibration using multi-MS (`make_mms`)](Parallelise%20calibration%20using%20MMS)
 3. [Derive a-priori calibration products (`apriori_cal`)](Derive%20a-priori%20calibration%20products) 
-4. [Flag RFI and other unwanted/bad data (`init_flag`)](`Flagging%20the%20data`)
+4. [Flag RFI and other unwanted/bad data (`init_flag`)](Flagging%20the%20data)
 5. [Scalar bandpass correction using autocorrelations (`fit_autocorrs`)](Scalar%20bandpass%20correction) 
 6. [Instrumental / sub-band delay calibration (`sub_band_delay`)](Instrumental%20delay%20calibration) 
 7. [Bandpass calibration (`bandpass_cal`)](Bandpass%20calibration)
