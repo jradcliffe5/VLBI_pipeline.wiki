@@ -1,16 +1,26 @@
+# Instrumental / sub-band delay calibration (`sub_band_delay`)
+
 ## Parameters
 ```json 
-    "import_fitsidi":{
-        "const_obs_id"      :  true, #Sets all scans to be part of a single observation
-        "scan_gap"          :  15.0, #If the gap between two parts of data is longer than this, set as new scan (in seconds)
-        "remove_idi"        :  true, #Delete the fitsidi files in the cwd once the measurement set is made
-        "make_backup"       :  true, #Backup the measurement set (makes `<project_code>_backup.tar.gz`)
+        "sub_band_delay":{
+        "select_calibrators": [["default"]], #If default, use fringe finders otherwise specify field names 
+        "time_range"        : [""],
+        "sol_interval"      : ["inf"],
+        "min_snr"           : [5.0,5.0],
+        "fringe_niter"      :  300,
+        "do_disp_delays"    :  true,
+        "extensive_search"  :  false,
+        "modify_sbd":{
+            "run"           :  true,
+            "spw_passmark"  :  0.5,
+            "clip_badtimes" :  0.66
+        },       
         "hpc_options":{
             "partition"     :  "default",
             "walltime"      :  "default",
-            "nodes"         :    -1,
-            "cpus"          :    -1,
-            "mpiprocs"      :    -1,
+            "nodes"         :   -1,
+            "cpus"          :   -1,
+            "mpiprocs"      :   -1,
             "nodetype"      :  "default"
         }
 ```
