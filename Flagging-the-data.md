@@ -53,7 +53,19 @@ The strategy `4C.rfis` will execute on the fields 4C39.25 and J1011+0106, and `f
 
 ### Flagging edge channels
 
+Due to the various filters, VLBI arrays often require the very edge channels of each spectral window to be flagged as they can become massively mis-scaled when the bandpass correction is applied. The pipeline can do this automatically through the `"edge_chan_flag"` parameter by either taking a string of the format `XX%` which will flag a percentage of channels off each end (so if 5% is specified, this will flag both ends by 5%, so 10% in total); or it can take an integer which will flag the number of channels from each end. 
 
+This will flag all telescopes by the same amount so it may not be useful if you want to flag different amounts on each antenna. E.g., the e-MERLIN telescopes have flat bandpasses across the bandwidth so flagging the end channels will be flagging good data. In this case, you probably should not run this step and instead include the variable flagging of the end channels in the manual flagging list.
+
+### Quacking data
+
+The hilariously named 'quacking' of data regards the times where the antennae are still coming / leaving the source but data is still recording. This produces a period where the data goes from 0 to the source flux density and this period should be flagged. This can be run in the pipeline by setting the `quack_time:{"X":XX.X}` and `"quack_mode":'XXX'` parameters. The dictionary in `quack_time` states what fields must be flagged and by how many seconds from either the start (`"quack_mode":'XXX'`), end (`"quack_mode":'end'`), or both ends (`"quack_mode":'both'`) of the scan. 
+
+To see how much time needs to be flagged, plot a few scans of the bright phase calibrator and see whether there is low amplitudes at the start or end of the scan. Again, this will flag the telescopes all the same, but some telescopes have longer slewing times and so may come onto source later. In this case, you should input the quacking commands in the manual flagging list. 
+
+### Making a manual flag file
+
+All of the previous steps are not perfect at finding and removing the bad data and/or RFI. In this case, it may be worth putting together a manual flag file which can remove the remaining bad data. You will have to identify the bad data yourself (typically using a visualisation software such as `plotms` or `shadems`) and then produce a text file containing the commands. The way to put together these lists can be found on the CASA [flagdata page](https://casa.nrao.edu/casadocs/casa-6.0/calibration-and-visibility-data/data-examination-and-editing/flagging-measurement-sets-and-calibration-tables) under the `mode='list'` part.
 
 ## Expected inputs
 * `<project_code>.ms`
