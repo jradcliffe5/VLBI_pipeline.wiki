@@ -31,9 +31,29 @@ This step runs a plethora of initial flagging routines that are usually adopted 
         }
 ```
 
-**Recommended use**: The default parameters shown here are normally ok for 99% of observations. Check the listobs file to ensure the data is what you expect. If you have the disk space, it is useful to keep `"make_backup":true` as it'll allow you to restart from when the measurement set was made.
+**Recommended use**: This step is a little more involved that the others so the following sub-sections will advise you on the recommended parameters to set:
 
-If step `prepare_data` has not been run before, as for VLBA data, the fitsidifiles will be copied from the directory set by `fitsidi_path` to the current working directory (cwd) before being converted into a measurement set. Do not worry about keeping `"remove_idi":true` as this will only remove the fitsidi files in the cwd.
+### Removing radio frequency interference with AOFlagger
+
+The pipeline uses the auto-flagger, AOFlagger (Offringa+07; [https://sourceforge.net/p/aoflagger/wiki/Home/](https://sourceforge.net/p/aoflagger/wiki/Home/)), to flag these data. At the moment, AOFlagger is only supported for versions < 3 but will be updated soon. 
+
+This flagger uses automated strategies to flag RFI interference and you may want to develop your own strategies for your own data sets. To do this, look at the AOFlagger documentation (link is above). Once a strategy file has been made, you can input these into the parameters (through `AO_flag_strategy`) to execute the strategy on the data. There are a couple of pre-made strategies within the pipeline (within `aoflag_strategies/`) which should generally be used for the following situations (but are not-optimal!):
+
+* `4C.rfis` - bright sources (such as fringe-finders / >100 mJy> flux densities)
+* `faint_sources.rfis` - faint sources (<20 mJy)
+
+These strategies can be mapped to specific fields through the use of the `AO_flag_fields` parameter. For example in the following situation,
+
+```
+"AO_flag_strategy"  :  ["VLBI_pipeline/aoflag_strategies/4C.rfis","VLBI_pipeline/aoflag_strategies/faint_sources.rfis"], 
+"AO_flag_fields"    : [["4C39.25","J1011+0106"],["COSMOS-POINT"]]
+```
+
+The strategy `4C.rfis` will execute on the fields 4C39.25 and J1011+0106, and `faint_sources.rfis` will execute on the field COSMOS-POINT.
+
+### Flagging edge channels
+
+
 
 ## Expected inputs
 * `<project_code>.ms`
