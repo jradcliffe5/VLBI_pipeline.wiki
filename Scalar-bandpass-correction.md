@@ -5,7 +5,7 @@ In order the improve the initial fringe-fitting processes, it is often useful to
 ## Parameters
 ```json 
     "fit_autocorrs":{
-        "select_calibrators": ["4C39.25","J1011+0106"],
+        "select_calibrators": ["default"],
         "interp_bad_solutions": true, 
         "hpc_options":{
             "partition"     :  "default",
