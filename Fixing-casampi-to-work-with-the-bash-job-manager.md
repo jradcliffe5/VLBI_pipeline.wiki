@@ -13,7 +13,7 @@ A problem was found when trying to calibrate multiple phase centres at once usin
 
 Viola. This should fix the issue. If you find that the task still hangs (i.e., you don't see measurement sets being produced), please open a github issue and I will try to get back to you.
 
-### Reverting the changes to previous steps can be run again
+### Reverting the changes so previous steps can be run again
 
 If you want to re-run previous steps or a new instance of the pipeline using this version of CASA then you need to revert the previous steps. The best way is to simply to do the following:
 
