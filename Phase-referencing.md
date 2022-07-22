@@ -91,9 +91,9 @@ Images (also `.model`, `.sumwt`, `.residual`, `.mask`, `.pb` and `.psf` will exi
 * `J1241+602-p2.image`
 * `J1241+602-ap3.image`
 * `J1241+602-p4.image`
-* `J1234+619.initmodel` - initial image of second phase calibrator from phase referencing from J1241+602
-* `J1234+619.f0`
-* `J1234+619.p1`
+* `J1234+619.initmodel.image` - initial image of second phase calibrator from phase referencing from J1241+602
+* `J1234+619.f0.image`
+* `J1234+619.p1.image`
 
 ## Expected inputs
 * Measurement set (`<project_code>.ms`)
