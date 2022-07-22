@@ -25,7 +25,8 @@ Finally, please read the [known issues](#Known-caveats-and-issues) before runnin
 The VLBI pipeline takes two input files, the ascii file (`vlbi_pipe_inputs.txt`) that determines the steps that will be conducted, while the json file (`vlbi_pipe_params.json`), determines the detailed parameters. 
 
 ### The input file
-The input files tells the pipeline which steps to run. A `1` indicates that the step should be run and a `0` for the step not to be run. Remember that you need to set the steps that you have already run to zero when running further steps.
+The input files tells the pipeline which steps to run. A `1` indicates that the step should be run and a `0` for the step not to be run. 
+*Remember that you need to set the steps that you have already run to zero when running further steps.*
 
 ```
 ### Inputs for the VLBI pipeline ###
