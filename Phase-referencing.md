@@ -3,7 +3,7 @@
 ## Parameters
 ```json 
     "phase_referencing":{        
-        "select_calibrators":  [["J1011+0106"]], #select which calibrators to be used (maps to other 5 parameters w/ nested lists)
+        "select_calibrators": [["J1011+0106"]], #select which calibrators to be used (maps to other 5 parameters w/ nested lists)
         "cal_type"          : [[  "f",  "f",  "f",  "p",   "p", "ap", "ap", "ap",  "ap", "f",   "p"]],  #type of calibration loops to perform
         "sol_interval"      : [["inf","inf","inf","inf","1min","inf","inf","inf","1min","inf","1min"]], #solution interval for each loop
         "combine"           : [["spw","spw",   "",   "",    "","spw",   "",   "", "spw","",    ""]], #combine data across what axes
@@ -64,7 +64,7 @@ After each round of calibration, this step will produce an image of the source i
 1. Two phase calibrators, bootstrap solutions from phase calibrator 1 to 2 and then to target.
 
 ```json
-        "select_calibrators":  [["J1011+0106"],["J1234+619"]],
+        "select_calibrators": [["J1241+602"],["J1234+619"]],
         "cal_type"          : [[  "f",  "f"  "p",   "ap", "p"],[ "f", "p"]],  
         "sol_interval"      : [["inf","inf","inf","inf","1min"],["inf", "inf"]], 
         "combine"           : [["spw","spw",   "",   "",    ""],["spw", "spw"],
@@ -72,8 +72,31 @@ After each round of calibration, this step will produce an image of the source i
         "pass_ants"         : [["JB"],[]],
 ```
 
+This will perform a multi-band delay fringe fitting to start and then create a model of the source to then refine the multi-band delay (each with a solution derived per scan). Then a per-scan, per-spw phase, then amplitude self-calibration is performed and a final phase-only (per spw with 1 min solution interval) performed. 
+
+These solutions are then applied to the secondary phase calibrator and an initial image and odel is made of this calibrator. Using this model a self-calibration of the multi-band delays are derived and a final phase self-calibration per scan and all spw combined is made. The following outputs are expected:
+
+Calibration tables:
+* `<project_code>-J1241+602.f0` - first multi-band delay calibration
+* `<project_code>-J1241+602.f1` - self-calibration of fringe solutions using `J1241+602-f0.model`
+* `<project_code>-J1241+602.p2` - self-calibration of phases solutions using `J1241+602-f1.model` etc.
+* `<project_code>-J1241+602.ap3`
+* `<project_code>-J1241+602.p4`
+* `<project_code>-J1234+619.f0` - self-calibration of fringe solutions using `J1234+619-initmodel.model`
+* `<project_code>-J1234+619.p1`
+
+Images (also `.model`, `.sumwt`, `.residual`, `.mask`, `.pb` and `.psf` will exist):
+* `J1241+602-f0.image`
+* `J1241+602-f1.image`
+* `J1241+602-p2.image`
+* `J1241+602-ap3.image`
+* `J1241+602-p4.image`
+* `J1234+619.initmodel` - initial image of second phase calibrator from phase referencing from J1241+602
+* `J1234+619.f0`
+* `J1234+619.p1`
+
 ## Expected inputs
 * Measurement set (`<project_code>.ms`)
 
 ## Expected outputs
-* Measurement set (format `<project_code>.ms`)
+* Bunch of images and calibration tables (see Examples!)
