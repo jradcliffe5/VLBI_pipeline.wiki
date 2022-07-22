@@ -72,7 +72,7 @@ After each round of calibration, this step will produce an image of the source i
         "pass_ants"         : [["JB"],[]],
 ```
 
-This will perform a multi-band delay fringe fitting to start and then create a model of the source to then refine the multi-band delay (each with a solution derived per scan). Then a per-scan, per-spw phase, then amplitude self-calibration is performed and a final phase-only (per spw with 1 min solution interval) performed. 
+This will perform a multi-band delay fringe fitting to start and then create a model of the source to then refine the multi-band delay (each with a solution derived per scan). Then a per-scan, per-spw phase, then amplitude self-calibration is performed and a final phase-only (per spw with 1 min solution interval) performed. J1241+602 was not observed by antenna `JB` so pad_ants was specified so that this antenna is not flagged when these solutions are applied.
 
 These solutions are then applied to the secondary phase calibrator and an initial image and odel is made of this calibrator. Using this model a self-calibration of the multi-band delays are derived and a final phase self-calibration per scan and all spw combined is made. The following outputs are expected:
 
