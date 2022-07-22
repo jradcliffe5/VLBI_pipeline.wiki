@@ -1,15 +1,15 @@
 # Bandpass calibration (`bandpass_cal`)
 
-This step does the complex bandpass correction i.e., the antennae sensitivities across the bandwidth
+This step does the complex bandpass correction i.e., the antennae sensitivities across the bandwidth.
 
 ## Parameters
 ```json 
     "bandpass_cal":{
-        "same_as_sbd_cal"   :  false,
-        "select_calibrators": [["4C39.25"]], 
-        "time_range"        : [""],
-        "sol_interval"      :  "inf",
-        "min_snr"           :  3.0,
+        "same_as_sbd_cal"   :  true, #If true, derive bandpass corrections from the same fields and timeranges as the sub-band delays
+        "select_calibrators": [["4C39.25"]], #select calibrators (maps to time_range list), will be overwritten if "same_as_sbd_cal":true
+        "time_range"        : [""], #select time ranges (in CASA format)
+        "sol_interval"      :  "inf", #solution interval for both (combine all data to derive corrections
+        "min_snr"           :  3.0, #minimum S/N to pass as good solution
         "hpc_options":{
             "partition"     :  "default",
             "walltime"      :  "default",
@@ -20,12 +20,10 @@ This step does the complex bandpass correction i.e., the antennae sensitivities 
         }
 ```
 
-**Recommended use**: The default parameters shown here are normally ok for 99% of observations. Check the listobs file to ensure the data is what you expect. If you have the disk space, it is useful to keep `"make_backup":true` as it'll allow you to restart from when the measurement set was made.
-
-If step `prepare_data` has not been run before, as for VLBA data, the fitsidifiles will be copied from the directory set by `fitsidi_path` to the current working directory (cwd) before being converted into a measurement set. Do not worry about keeping `"remove_idi":true` as this will only remove the fitsidi files in the cwd.
+**Recommended use**: The default parameters shown here are normally ok for 99% of observations. The use of "same_as_sbd_cal":true, means that this part of the data is calibrated so that bandpass corrections should be the dominant error left. For bandpass, you definitely want to use the brightest source as you need enough S/N per **channel**. If you wish to use a different field and/or timerange, you can specify here.
 
 ## Expected inputs
-* Fitsidifiles
+* Measurement set (`<project_code>.ms`)
 
 ## Expected outputs
-* Measurement set (format `<project_code>.ms`)
+* Complex bandpass calibration table (`<project_code>.bpass`)
