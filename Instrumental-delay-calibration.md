@@ -31,7 +31,7 @@ This step produces the instrumental delay calibration which removes the phase ju
 
 You may want to specify multiple fields if only some antennae observe each fringe finder. In this case, we run this step with multiple instances e.g.,
 
-```
+```json
 "select_calibrators": [["default"],["J1011+0106"]],
         "time_range"        : ["","2021/01/14/12:07:04.0~12:07:52.0"],
         "sol_interval"      : ["60s","inf"],
