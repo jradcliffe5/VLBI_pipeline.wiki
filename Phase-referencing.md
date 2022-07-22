@@ -31,7 +31,7 @@
 
 ### How this step works
 
-This step derives the time-dependent delay, rates, phases and amplitude corrections that are required to be able to image the target field (as the phase reference source should be near the target). The first loop should always be a multi-band delay (`"cal_type"`=["f"] and `"combine"=["spw"]`) to derive the time-dependent phase corrections. After this, multiple loops of self-calibration is performed (via imaging of the phase reference source) to then provide a model to refine and correct the initial solutions and the amplitude fluctuations. This requires the user to set a parameters which are then executed. For examples, see the [section below](#Examples) 
+This step derives the time-dependent delay, rates, phases and amplitude corrections that are required to be able to image the target field (as the phase reference source should be near the target). The first loop should always be a multi-band delay (`"cal_type"=["f"]` and `"combine"=["spw"]`) to derive the time-dependent phase corrections. After this, multiple loops of self-calibration is performed (via imaging of the phase reference source) to then provide a model to refine and correct the initial solutions and the amplitude fluctuations. This requires the user to set a parameters which are then executed. For examples, see the [section below](#Examples) 
 
 ### Setting the calibration parameters
 
