@@ -1,10 +1,22 @@
+
+
 ## Parameters
 ```json 
-    "import_fitsidi":{
-        "const_obs_id"      :  true, #Sets all scans to be part of a single observation
-        "scan_gap"          :  15.0, #If the gap between two parts of data is longer than this, set as new scan (in seconds)
-        "remove_idi"        :  true, #Delete the fitsidi files in the cwd once the measurement set is made
-        "make_backup"       :  true, #Backup the measurement set (makes `<project_code>_backup.tar.gz`)
+    "phase_referencing":{        
+        "select_calibrators":  [["J1011+0106"]],
+        "cal_type"          : [[  "f",  "f",  "f",  "p",   "p", "ap", "ap", "ap",  "ap", "f",   "p"]],   
+        "sol_interval"      : [["inf","inf","inf","inf","1min","inf","inf","inf","1min","inf","1min"]],
+        "combine"           : [["spw","spw",   "",   "",    "","spw",   "",   "", "spw","",    ""]],
+        "interp_flagged"    : [[ true, true, true, true,  true, true, true, true,  true,  true, true]],
+        "pass_ants"         : [[]],
+        "do_disp_delays"    : true,
+        "cal_weights"       : true,
+        "imager"            :  "tclean",
+        "fringe_niter"      :  300,
+        "min_snr"           :  5.0,
+        "imaging_params"    :  "auto",
+        "masking"           :  "peak",
+        "thresholding"      :  "offset",
         "hpc_options":{
             "partition"     :  "default",
             "walltime"      :  "default",
