@@ -89,6 +89,7 @@ The `global` parameters are the most important to set first. Please look at the 
 ### Known caveats and issues
 Below are some issues you should be aware about so that you can run the pipeline efficiently so please read them.
 
+* Version 6.6 w/ python 3.8 of self-contained CASA (for linux at least) does not come with pyfits and/or astropy installed. You need to use the python executable (e.g., `casa-6.6.0-20-py3.8.el7/bin/python3`) to install astropy via `python3 -m pip install astropy`. 
 * The pipeline is currently *not* end-to-end. This is due to the `init_flag` step currently requiring some metadata from the measurement set to produce the bash scripts to control the jobs. This means that, unless `import_fitsidi` has been run, you need to run everything before `init_flag` and then you can run the rest of the pipeline.
 * Sometimes the `make_mms` step causes the data to get corrupted and the resultant images are all nans. Not sure why but good to be aware in case you encounter it.
 * The `apply_to_all` step needs a modification to casampi if you are using bash rather than a job manager (slurm / PBS Pro). Follow the instructions on the [apply_to_all page](Apply%20to%20all%20targets).
