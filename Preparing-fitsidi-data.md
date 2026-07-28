@@ -7,7 +7,9 @@ The `prepare_data` step is used only for data from the European VLBI Network (EV
     "prepare_data":{
         "antab_file"        :  "auto",
         "flag_file"         :  "auto",
+        "replace_antab"     :  false,
         "gaincurve":{
+            "prep_type"     :  "convert",
             "min_elevation" :   0.0,
             "max_elevation" :  90.0
         },
@@ -26,7 +28,13 @@ The `antab_file` and `flag_file` contain the information on system temperatures/
 
 Setting `antab_file` or `flag_file` to `"auto"` will cause the code to search for the correct antab/flag files for the project. The code therefore searches for files matching `<project_code>.antab` or `<project_code>.uvflg` where you replace `<project_code>` with the project code. This is the typical naming of files used by the EVN. The code will also find the tables matching to different correlator passes e.g., `<project_code>_1.antab`. 
 
-The `gaincurve` elevation parameters are normally ok set as default, but you may want to adjust for observations at low elevation.
+`replace_antab` controls whether the pipeline re-appends the ANTAB Tsys/gaincurve information even if the FITS-IDI files already have a `SYSTEM_TEMPERATURE`/`GAIN_CURVE` extension present (set to `true` to force a redo).
+
+The `gaincurve` block has two behaviours controlled by `prep_type`:
+* `"convert"` (default) - the gaincurve information in the antab file is converted into a standalone CASA gain curve table, `caltables/<project_code>.gc`, using the `min_elevation`/`max_elevation` limits below. This table is applied later during `apriori_cal`.
+* `"append"` - instead of making a `.gc` table, the gaincurve information is written directly into the FITS-IDI `GAIN_CURVE` extension (subject to the same `replace_antab` gate as the Tsys information above). No `.gc` file is produced in this mode.
+
+The `min_elevation`/`max_elevation` parameters are normally ok set as default, but you may want to adjust for observations at low elevation.
 
 ### Antab files
 
@@ -54,5 +62,5 @@ INDEX= 'R1', 'R2', 'L1', 'L2', 'R3', 'R4', 'L3', 'L4', 'R5', 'R6', 'L5', 'L6', '
 
 ## Expected outputs
 * Fitsidifiles in the current working directory with Tsys information appended
-* `<project_code>.gc` - table including gaincurve information from Tsys
+* `caltables/<project_code>.gc` - table including gaincurve information from Tsys (only produced if `gaincurve.prep_type` is `"convert"`; with `"append"` the gaincurve information is instead written into the FITS-IDI files directly)
 * `<project_code>_casa.flags` - text file including information on observatory flags 

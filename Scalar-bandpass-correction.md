@@ -25,4 +25,5 @@ The `"interp_bad_solutions"` parameter is often ok to be left as `true`. The aut
 * Measurement set (`<project_code>.ms`)
 
 ## Expected outputs
-* Scalar bandpass calibration table (`<project_code}.auto.bpass`)
+* Scalar bandpass calibration table (`caltables/<project_code>.auto.bpass`)
+* Diagnostic plots under `plots/`

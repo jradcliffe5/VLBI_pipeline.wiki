@@ -5,11 +5,12 @@ This step runs a plethora of initial flagging routines that are usually adopted 
 ## Parameters
 ```json
     "init_flag":{
+        "run_AOflag"        :  false, #if true, run AOFlagger (see below) - this is separate from the rest of init_flag and is dispatched around the CASA job itself
         "AO_flag_strategy"  :  ["VLBI_pipeline/aoflag_strategies/4C.rfis","VLBI_pipeline/aoflag_strategies/faint_sources.rfis"], #Aoflagger rfi strategies to be used
         "AO_flag_fields"    : [["4C39.25","J1011+0106"],["COSMOS-POINT"]], #Fields to be flagged with strategies (in this case '4C39.25" & "J1011+0106" flagged by 4C.rfis and "COSMOS-POINT" with faint_sources.rfis strategy)
         "flag_edge_chans":{
-            "run"           :  false, #if true, flag the edge channels
-            "edge_chan_flag":  "5%" #percentage of the edge channels to be flagged
+            "run"           :  true, #if true, flag the edge channels
+            "edge_chan_flag":  "2%" #percentage of the edge channels to be flagged
         },
         "flag_autocorrs"    :  false, #if true, flag autocorrelations (if you want to run step `scalar_bandpass` keep set to false
         "quack_data":{
@@ -35,7 +36,9 @@ This step runs a plethora of initial flagging routines that are usually adopted 
 
 ### Removing radio frequency interference with AOFlagger
 
-The pipeline uses the auto-flagger, AOFlagger (Offringa+07; [https://sourceforge.net/p/aoflagger/wiki/Home/](https://sourceforge.net/p/aoflagger/wiki/Home/)), to flag these data. At the moment, AOFlagger is only supported for versions < 3 but will be updated soon. 
+The pipeline uses the auto-flagger, AOFlagger (Offringa+07; [https://sourceforge.net/p/aoflagger/wiki/Home/](https://sourceforge.net/p/aoflagger/wiki/Home/)), to flag these data. At the moment, AOFlagger is only supported for versions < 3 but will be updated soon.
+
+AOFlagger is **not** part of `run_init_flag.py` itself (the CASA job only handles edge channel flagging, quacking, autocorrelation flagging and manual flagging - see below). Instead it is gated by the top-level `init_flag.run_AOflag` boolean and, when `true`, dispatched separately around the `init_flag` CASA job by the job-writing logic (using the `global.AOflag_command` you set for your executable). Set `"run_AOflag":true` if you want it to run at all - it is `false` by default.
 
 This flagger uses automated strategies to flag RFI interference and you may want to develop your own strategies for your own data sets. To do this, look at the AOFlagger documentation (link is above). Once a strategy file has been made, you can input these into the parameters (through `AO_flag_strategy`) to execute the strategy on the data. There are a couple of pre-made strategies within the pipeline (within `aoflag_strategies/`) which should generally be used for the following situations (but are not-optimal!):
 

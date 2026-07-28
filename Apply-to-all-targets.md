@@ -1,6 +1,8 @@
 # Apply to all targets (`apply_to_all`)
 
-The `apply_to_all` step is designed for multi-phase centre VLBI observations only and is to cast the calibration from the previous steps to all of the other phase centres. This step will also apply a nominal primary beam correction to these data and produce an initial, naturally weighted image. 
+The `apply_to_all` step is designed for multi-phase centre VLBI observations only and is to cast the calibration from the previous steps to all of the other phase centres. This step will also apply a nominal primary beam correction to these data and produce an initial, naturally weighted image.
+
+As part of importing each phase-centre's FITS-IDI data, the pipeline automatically deduplicates the measurement set's `FIELD` subtable and remaps `FIELD_ID`s in the main table to the surviving unique rows (multi-phase-centre FITS-IDI files can otherwise produce duplicate `FIELD` rows for what is really a single phase centre, which used to cause problems downstream). This runs unconditionally and needs no configuration.
 
 ## Parameters
 ```json
@@ -19,7 +21,7 @@ The `apply_to_all` step is designed for multi-phase centre VLBI observations onl
         },
         "image_target":{
             "run"           : true, #if true, image targets with natural weighting
-            "imsize"        : [1024,1024] #image size
+            "imsize"        : 1024 #image size (single integer - a square image, NOT a [x,y] list)
         },
         "hpc_options":{ 
             "partition"     :  "default",
@@ -27,6 +29,7 @@ The `apply_to_all` step is designed for multi-phase centre VLBI observations onl
             "nodes"         :    -1,
             "cpus"          :    -1,
             "mpiprocs"      :    -1,
+            "mem"           :  "15G", #memory to request per job (important for PBS/slurm runs)
             "nodetype"      :  "default",
             "max_jobs"      : 24 #important for PBS/slurm runs. Determines how many concurrent jobs can run at once.
         } 
@@ -54,31 +57,25 @@ The primary beam corrections comprise of a a fairly complex bit of code, and the
 
 ### Implementations
 
-The four different implementations are listed below in detail but the `uvcorr` method is most applicable to the majority of cases.
+**Only `"implementation": "uvcorr"` is currently functional.** The parameter block below documents the intended design of four implementations, but as of the current code only *uv*-plane correction is actually implemented - the rest exit the step with an error, or don't exist at all:
 
-1. Image plane correction (`"implementation": "imcorr"`)
-    
-    The image plane correction will calculate a primary beam correction which will scale the image that is produced (and not the uv data). It will produce a `.pbcor.image` image. This is the least computationally intense algorithm. For homogeneous arrays, the output will be correct for all weightings, while for heterogeneous arrays, there may be residual amplitude errors and the correction will only be correct when using natural weighting (as the primary beam shape changes with the weighting scheme).
+1. *uv* plane correction (`"implementation": "uvcorr"`) - **implemented, the one to use**
 
-    **When to use**: For homogeneous arrays and/or large fields of view that are less than the primary beam HPBW. Only use for heterogeneous arrays if using natural weighting and close to the pointing centre.
+    The *uv* plane correction calculates a single amplitude primary beam correction per antenna, per spectral window, at the pointing centre only, as a CASA gain table (`.pbcor`). This sort of correction is computationally inexpensive but the fluxes are only correct at the pointing centre. The errors away from the pointing centre scale with distance and the derivative of the primary beam model (e.g., higher at the HPBW where the PB attenuation changes over a smaller angular distance).
 
-2. *uv* plane correction (`"implementation": "uvcorr"`)
-    
-    The *uv* plane correction calculates a single amplitude primary beam corrections per antenna, per spectral windown, at the pointing centre only as a CASA gain table (ending in `.pbcor`). This sort of correction is computationally inexpensive but the fluxes are only correct at the pointing centre. The errors away from the pointing centre scale with distance and the derivative of the primary beam model (e.g., higher at the HPBW where the PB attenuation changes over a smaller angular distance).
+    **When to use**: For any sort of array, and the images you create are a very small fraction of the primary beam area (so the beam doesn't change significantly over the image). This is the only implementation to select right now.
 
-    **When to use**: For any sort of array, and the images you create are a very small fraction of the primary beam area (so the beam doesn't change significantly over the image)
+2. *a*-project correction (`"implementation": "aproject"`) - **not implemented**
 
-3. Differential primary beam correction (`"implementation":"diffuvcorr"`)
+    Reserved for a future direction-dependent, Image Domain Gridding (IDG)-based *a*-term correction via `wsclean`, applied while gridding the image. Setting this currently just logs `"IDG not implemented just yet"` and exits the pipeline.
 
-    The differential $uv$ correction is a mixture of 1. and 2.. A gain table, the same as described in 1., is produced and then a resultant image is made. This image then rescaled by the model divided my the singular uv correction at the phase centre. This ensures that the fluxes are correct across the image.
+3. Differential *a*-project correction (`"implementation": "aprojectdiff"`) - **not implemented**
 
-4. *a*-term correction (`"implementation":"aterm"`)
-    
-    The *a*-term correction is the most compuationally complex but the most accurate by far. This generates a direction-dependent diagonal gain calibration which is used to correct for the primary beam through a convolution while gridding the image. Errors via this method are from the resampling of the convolution and the accuracy of the primary beam model but are significantly less than the other methods.
+    Reserved for a differential IDG-based correction. Setting this currently just logs `"IDG differential not implemented just yet"` and exits the pipeline.
 
-    The issue with this method is that it requires the `wsclean` package to be installed (see [https://wsclean.readthedocs.io](https://wsclean.readthedocs.io)) and the Image Domain Gridding libraries to be installed also (see [https://wsclean.readthedocs.io/en/latest/image_domain_gridding.html](https://wsclean.readthedocs.io/en/latest/image_domain_gridding.html)). 
+4. Image plane correction - **does not exist in code at all**
 
-    **When to use**: If you are generating a large image relative to the primary beam size and you have a heterogeneous array. This ensures that amplitude errors are reduced dramatically across the whole image.
+    An older version of this page described an `"imcorr"` option for correcting the output image directly rather than the *uv* data. There is no code path for this identifier (or any value other than `uvcorr`/`aproject`/`aprojectdiff`) - if you set `"implementation"` to anything else, the function silently falls through and returns a path to a `.pbcor` caltable that was never created, which will fail confusingly further downstream rather than at the point of misconfiguration. Do not set `implementation` to anything other than `"uvcorr"` today.
 
 ### Adding a new primary beam model
 

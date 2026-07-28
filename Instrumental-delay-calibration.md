@@ -27,6 +27,8 @@ This step produces the instrumental delay calibration which removes the phase ju
         }
 ```
 
+Before each fringe-fit pass, the pipeline automatically runs a `tfcrop`-mode `flagdata` RFI pre-flag (on the `CORRECTED` column, `winsize=3, timecutoff=4.5, freqcutoff=4.5, maxnpieces=7, halfwin=1, extendflags=True`) over the calibrator field(s) for that pass, before deriving the delay solution. This is not user-configurable.
+
 **Recommended use**: It is advised to use a 2-5 min interval on a bright fringe finder to calculate the sub-band delays. This means that you may want to set `"select_calibrators"` and `"time_range"` to an appropriate interval (look at the listobs file - format `<project_code>.listobs.txt`). The `"time_range"` parameter should be in the CASA format (e.g., `2021/01/14/12:07:04.0~12:07:52.0`).
 
 You may want to specify multiple fields if only some antennae observe each fringe finder. In this case, we run this step with multiple instances e.g.,
@@ -44,4 +46,5 @@ This will derive solutions (with a S/N > 20) every 60s for entire fringe finder 
 * Measurement set (`<project_code>.ms`)
 
 ## Expected outputs
-* Sub-band delay calibration table (`<project_code>.sbd`)
+* Sub-band delay calibration table (`caltables/<project_code>.sbd`)
+* Diagnostic plots under `plots/`
