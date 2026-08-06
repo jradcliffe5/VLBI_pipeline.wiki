@@ -12,11 +12,13 @@ To start, I recommend learning how to execute the pipeline and what input files 
 In short, to execute the pipeline you should follow these steps (more details for a step are hyperlinked)
 
 1. Make a working folder where you will calibrate these data and clone the github repository (`git clone https://github.com/jradcliffe5/VLBI_pipeline`).
-2. Copy the input and parameter files (`vlbi_pipe_inputs.txt` and `vlbi_pipe_params.json`) to that working folder.
+2. Copy the input and parameter files (`vlbi_pipe_inputs.txt` and `vlbi_pipe_params.json`) to that working folder. Rather than filling in `vlbi_pipe_params.json` by hand, [`generate_parset.py`](Generating-the-parset-automatically) can derive most of the global parameters directly from the FITS-IDI files and/or vex schedule.
 3. [Edit the input and parameter files to set the steps you want to execute and the parameters to run those steps with (see the wiki pages for each the individual step).](#edit_input) 
-4. Make the bash scripts to run the steps using your chosen CASA executable (e.g., `casa --nologger --log2term -c VLBI_pipeline/run_vlbi_pipe.py vlbi_pipe_inputs.txt` for self-contained CASA, or `python VLBI_pipeline/run_vlbi_pipe.py vlbi_pipe_inputs.txt` for the modular CASA i.e., installed through pip)
+4. Make the bash scripts to run the steps using your chosen CASA executable (e.g., `casa --nologger --log2term -c VLBI_pipeline/run_vlbi_pipe.py vlbi_pipe_inputs.txt` for self-contained CASA, or `python VLBI_pipeline/run_vlbi_pipe.py vlbi_pipe_inputs.txt` for the modular CASA i.e., installed through pip). Instead of hand-editing `vlbi_pipe_inputs.txt` each time, you can also pass `--steps <step1> <step2> ...` (or the `all`/`phaseref` aliases) directly on this command to choose which steps run for that invocation only - see [Overriding which steps run](Overriding-pipeline-steps).
 5. Run the steps using the runfile via `bash vp_runfile.bash`. This should submit all the jobs to the job manager software if you are using one.
 6. Repeat 4. and 5. for the next steps until the end. (`run_vlbi_pipe.py` must be run before new steps are executed so that it can make a new runfile).
+
+If you want to discard a run's bookkeeping and start completely fresh (e.g. after a bad run), see [Resetting a pipeline run](Resetting-a-pipeline-run) rather than deleting files by hand.
 
 Finally, please read the [known issues](#Known-caveats-and-issues) before running the pipeline.
 
@@ -27,6 +29,8 @@ The VLBI pipeline takes two input files, the ascii file (`vlbi_pipe_inputs.txt`)
 ### The input file
 The input files tells the pipeline which steps to run. A `1` indicates that the step should be run and a `0` for the step not to be run. 
 *Remember that you need to set the steps that you have already run to zero when running further steps.*
+
+Hand-editing every `1`/`0` isn't the only way to do this - see [Overriding which steps run](Overriding-pipeline-steps) for a `--steps` command-line flag (no file edits, doesn't persist) and a `set_pipeline_steps.py` helper script (edits the file for you, including `all`/`phaseref` shortcuts) that can do it for you instead.
 
 ```
 ### Inputs for the VLBI pipeline ###
@@ -112,6 +116,10 @@ Now that you know the ropes, follow the upcoming pages so you can set the approp
 8. [Multi-band delay and phase referencing (`phase_referencing`)](Phase%20referencing) 
 9. [Apply solutions to target (`apply_target`)](Apply%20solutions%20to%20target)
 
+*Quality assessment*
+
+Unlike the steps above, [`qa`](Quality-assessment) has no fixed place in the sequence - it produces no gaintables, so it doesn't interact with the calibration chain and can be dropped into `vlbi_pipe_inputs.txt` wherever (and however often) you want a QA snapshot, e.g. once on the raw data and again after calibration for a before/after comparison. Requires [shadeMS](Quality-assessment) to be installed first.
+
 *Wide-field steps*
 
 10. [Apply calibration to all targets (`apply_to_all`)](Apply%20to%20all%20targets)
@@ -124,3 +132,6 @@ The pipeline also comes with some additional scripts that can help you obtain be
 * [adjust_gainpaths.py](Adjusting%20gainpaths) - script to change paths so that pipelines can be transferred to other machines for further processing.
 * [plotcaltable_standalone.py](Plotting%20calibration%20tables) - script to plot CASA calibration tables using matplotlib.
 * [copy_ms_pols.py](copying%20polarisations) - copies one polarisation to the other, useful as CASA cannot deal with single pols (defunct as of CASA v5.8/6.3 with the development of the `corrdepflags` parameter in calibration tasks. 
+* [set_pipeline_steps.py](Overriding%20pipeline%20steps) - edits the `1`/`0` step flags in `vlbi_pipe_inputs.txt` for you (also see `run_vlbi_pipe.py`'s own `--steps` flag on the same page).
+* [reset_pipeline_run.py](Resetting%20a%20pipeline%20run) - clears a project directory's run bookkeeping (with a dry-run preview) so the next run starts fresh, without touching measurement sets or raw-data backups.
+* [generate_parset.py](Generating%20the%20parset%20automatically) - derives `vlbi_pipe_params.json`'s global parameters from the FITS-IDI files and/or vex schedule instead of filling them in by hand; optionally sizes solution intervals and cal-type sequences from measured calibrator SNR.
